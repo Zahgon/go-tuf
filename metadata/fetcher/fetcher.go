@@ -18,15 +18,10 @@
 package fetcher
 
 import (
-	"context"
-	"fmt"
-	"io"
 	"net/http"
-	"strconv"
 	"time"
 
 	"github.com/cenkalti/backoff/v5"
-	"github.com/theupdateframework/go-tuf/v2/metadata"
 )
 
 // httpClient interface allows us to either provide a live http.Client
@@ -54,119 +49,64 @@ type DefaultFetcher struct {
 	retryOptions []backoff.RetryOption
 }
 
-func (d *DefaultFetcher) SetHTTPUserAgent(httpUserAgent string) {
-	d.httpUserAgent = httpUserAgent
-}
+func (d *DefaultFetcher) SetHTTPUserAgent(httpUserAgent string) { _ = "STUB: not implemented"; return }
 
 // DownloadFile downloads a file from urlPath, errors out if it failed,
 // its length is larger than maxLength or the timeout is reached.
 func (d *DefaultFetcher) DownloadFile(urlPath string, maxLength int64, _ time.Duration) ([]byte, error) {
-	req, err := http.NewRequest("GET", urlPath, nil)
-	if err != nil {
-		return nil, err
-	}
-	// Use in case of multiple sessions.
-	if d.httpUserAgent != "" {
-		req.Header.Set("User-Agent", d.httpUserAgent)
-	}
-
-	// For backwards compatibility, if the client is nil, use the default client.
-	if d.client == nil {
-		d.client = http.DefaultClient
-	}
-
-	operation := func() ([]byte, error) {
-		// Execute the request.
-		res, err := d.client.Do(req)
-		if err != nil {
-			return nil, err
-		}
-		defer res.Body.Close()
-		// Handle HTTP status codes.
-		if res.StatusCode != http.StatusOK {
-			return nil, &metadata.ErrDownloadHTTP{StatusCode: res.StatusCode, URL: urlPath}
-		}
-		var length int64
-		// Get content length from header (might not be accurate, -1 or not set).
-		if header := res.Header.Get("Content-Length"); header != "" {
-			length, err = strconv.ParseInt(header, 10, 0)
-			if err != nil {
-				return nil, err
-			}
-			// Error if the reported size is greater than what is expected.
-			if length > maxLength {
-				return nil, &metadata.ErrDownloadLengthMismatch{Msg: fmt.Sprintf("download failed for %s, length %d is larger than expected %d", urlPath, length, maxLength)}
-			}
-		}
-		// Although the size has been checked above, use a LimitReader in case
-		// the reported size is inaccurate, or size is -1 which indicates an
-		// unknown length. We read maxLength + 1 in order to check if the read data
-		// surpassed our set limit.
-		data, err := io.ReadAll(io.LimitReader(res.Body, maxLength+1))
-		if err != nil {
-			return nil, err
-		}
-		// Error if the reported size is greater than what is expected.
-		length = int64(len(data))
-		if length > maxLength {
-			return nil, &metadata.ErrDownloadLengthMismatch{Msg: fmt.Sprintf("download failed for %s, length %d is larger than expected %d", urlPath, length, maxLength)}
-		}
-
-		return data, nil
-	}
-	data, err := backoff.Retry(context.Background(), operation, d.retryOptions...)
-	if err != nil {
-		return nil, err
-	}
-
-	return data, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func NewDefaultFetcher() *DefaultFetcher {
-	return &DefaultFetcher{
-		client: http.DefaultClient,
-		// default to attempting the HTTP request once
-		retryOptions: []backoff.RetryOption{backoff.WithMaxTries(1)},
-	}
-}
+// Use in case of multiple sessions.
+
+// For backwards compatibility, if the client is nil, use the default client.
+
+// Execute the request.
+
+// Handle HTTP status codes.
+
+// Get content length from header (might not be accurate, -1 or not set).
+
+// Error if the reported size is greater than what is expected.
+
+// Although the size has been checked above, use a LimitReader in case
+// the reported size is inaccurate, or size is -1 which indicates an
+// unknown length. We read maxLength + 1 in order to check if the read data
+// surpassed our set limit.
+
+// Error if the reported size is greater than what is expected.
+
+func NewDefaultFetcher() *DefaultFetcher { _ = "STUB: not implemented"; return nil }
+
+// default to attempting the HTTP request once
 
 // NewFetcherWithHTTPClient creates a new DefaultFetcher with a custom httpClient
 func (f *DefaultFetcher) NewFetcherWithHTTPClient(hc httpClient) *DefaultFetcher {
-	return &DefaultFetcher{
-		client: hc,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // NewFetcherWithRoundTripper creates a new DefaultFetcher with a custom RoundTripper
 // The function will create a default http.Client and replace the transport with the provided RoundTripper implementation
 func (f *DefaultFetcher) NewFetcherWithRoundTripper(rt http.RoundTripper) *DefaultFetcher {
-	client := http.DefaultClient
-	client.Transport = rt
-	return &DefaultFetcher{
-		client: client,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (f *DefaultFetcher) SetHTTPClient(hc httpClient) {
-	f.client = hc
-}
+func (f *DefaultFetcher) SetHTTPClient(hc httpClient) { _ = "STUB: not implemented"; return }
 
 func (f *DefaultFetcher) SetTransport(rt http.RoundTripper) error {
-	hc, ok := f.client.(*http.Client)
-	if !ok {
-		return fmt.Errorf("fetcher is not type fetcher.DefaultFetcher")
-	}
-	hc.Transport = rt
-	f.client = hc
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (f *DefaultFetcher) SetRetry(retryInterval time.Duration, retryCount uint) {
-	constantBackOff := backoff.WithBackOff(backoff.NewConstantBackOff(retryInterval))
-	maxTryCount := backoff.WithMaxTries(retryCount)
-	f.SetRetryOptions(constantBackOff, maxTryCount)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (f *DefaultFetcher) SetRetryOptions(retryOptions ...backoff.RetryOption) {
-	f.retryOptions = retryOptions
+	_ = "STUB: not implemented"
+	return
 }

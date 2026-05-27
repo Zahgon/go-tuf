@@ -19,17 +19,9 @@ package cmd
 
 import (
 	"fmt"
-	"io"
-	stdlog "log"
-	"net/http"
-	"net/url"
 	"os"
-	"path/filepath"
 
-	"github.com/go-logr/stdr"
 	"github.com/spf13/cobra"
-	"github.com/theupdateframework/go-tuf/v2/metadata"
-	"github.com/theupdateframework/go-tuf/v2/metadata/trustedmetadata"
 )
 
 var rootPath string
@@ -54,112 +46,40 @@ func init() {
 }
 
 func InitializeCmd() error {
-	copyTrusted := true
+	_ = "STUB: not implemented"
+
 	// set logger and debug verbosity level
-	metadata.SetLogger(stdr.New(stdlog.New(os.Stdout, "ini_cmd", stdlog.LstdFlags)))
-	if Verbosity {
-		stdr.SetVerbosity(5)
-	}
-
-	// prepare the local environment
-	localMetadataDir, err := prepareEnvironment()
-	if err != nil {
-		return err
-	}
-
-	// if there's no root.json file passed, try to download the 1.root.json from the repository URL
-	if rootPath == "" {
-
-		fmt.Printf("No root.json file was provided. Trying to download one from %s\n", RepositoryURL)
-		rootPath, err = fetchTrustedRoot(localMetadataDir)
-		if err != nil {
-			return err
-		}
-		rootPath = filepath.Join(rootPath, fmt.Sprintf("%s.json", metadata.ROOT))
-		// no need to copy root.json to the metadata folder as we already download it in the expected location
-		copyTrusted = false
-	}
-
-	// read the content of root.json
-	rootBytes, err := os.ReadFile(rootPath)
-	if err != nil {
-		return err
-	}
-
-	// verify the content
-	_, err = trustedmetadata.New(rootBytes)
-	if err != nil {
-		return err
-	}
-
-	// Save the trusted root.json file to the metadata folder so it is available for future operations (if we haven't downloaded it)
-	if copyTrusted {
-		err = os.WriteFile(filepath.Join(localMetadataDir, rootPath), rootBytes, 0644)
-		if err != nil {
-			return err
-		}
-	}
-
-	fmt.Println("Initialization successful")
-
 	return nil
 }
 
+// prepare the local environment
+
+// if there's no root.json file passed, try to download the 1.root.json from the repository URL
+
+// no need to copy root.json to the metadata folder as we already download it in the expected location
+
+// read the content of root.json
+
+// verify the content
+
+// Save the trusted root.json file to the metadata folder so it is available for future operations (if we haven't downloaded it)
+
 // prepareEnvironment prepares the local environment
 func prepareEnvironment() (string, error) {
+	_ = "STUB: not implemented"
 	// get working directory
-	cwd, err := os.Getwd()
-	if err != nil {
-		return "", fmt.Errorf("failed to get current working directory: %w", err)
-	}
-	metadataPath := filepath.Join(cwd, DefaultMetadataDir)
-	downloadPath := filepath.Join(cwd, DefaultDownloadDir)
-
-	// create a folder for storing the artifacts
-	err = os.Mkdir(metadataPath, 0750)
-	if err != nil {
-		return "", fmt.Errorf("failed to create local metadata folder: %w", err)
-	}
-
-	// create a destination folder for storing the downloaded target
-	err = os.Mkdir(downloadPath, 0750)
-	if err != nil {
-		return "", fmt.Errorf("failed to create download folder: %w", err)
-	}
-	return metadataPath, nil
+	return "", nil
 }
+
+// create a folder for storing the artifacts
+
+// create a destination folder for storing the downloaded target
 
 // fetchTrustedRoot downloads the initial root metadata
 func fetchTrustedRoot(metadataDir string) (string, error) {
+	_ = "STUB: not implemented"
 	// download the initial root metadata so we can bootstrap Trust-On-First-Use
-	rootURL, err := url.JoinPath(RepositoryURL, "1.root.json")
-	if err != nil {
-		return "", fmt.Errorf("failed to create URL path for 1.root.json: %w", err)
-	}
-
-	req, err := http.NewRequest("GET", rootURL, nil)
-	if err != nil {
-		return "", fmt.Errorf("failed to create http request: %w", err)
-	}
-
-	client := http.DefaultClient
-
-	res, err := client.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("failed to executed the http request: %w", err)
-	}
-
-	defer res.Body.Close()
-
-	data, err := io.ReadAll(res.Body)
-	if err != nil {
-		return "", fmt.Errorf("failed to read the http request body: %w", err)
-	}
-
-	// write the downloaded root metadata to file
-	err = os.WriteFile(filepath.Join(metadataDir, "root.json"), data, 0644)
-	if err != nil {
-		return "", fmt.Errorf("failed to write root.json metadata: %w", err)
-	}
-	return metadataDir, nil
+	return "", nil
 }
+
+// write the downloaded root metadata to file

@@ -18,11 +18,6 @@
 package cmd
 
 import (
-	"fmt"
-	"os"
-	"path/filepath"
-	"strings"
-
 	"github.com/spf13/cobra"
 )
 
@@ -44,51 +39,15 @@ func init() {
 }
 
 func ResetCmd() error {
+	_ = "STUB: not implemented"
 	// get working directory
-	cwd, err := os.Getwd()
-	if err != nil {
-		return fmt.Errorf("failed to get current working directory: %w", err)
-	}
-
-	// folders to delete
-	metadataPath := filepath.Join(cwd, DefaultMetadataDir)
-	downloadPath := filepath.Join(cwd, DefaultDownloadDir)
-
-	// warning: deletes the metadata folder and all of its contents
-	fmt.Printf("Warning: Are you sure you want to delete the \"%s\" folder and all of its contents? (y/n)\n", metadataPath)
-	if ForceDelete || askForConfirmation() {
-		os.RemoveAll(metadataPath)
-		fmt.Printf("Folder %s was successfully deleted\n", metadataPath)
-	} else {
-		fmt.Printf("Folder \"%s\" was not deleted\n", metadataPath)
-	}
-
-	// warning: deletes the download folder and all of its contents
-	fmt.Printf("Warning: Are you sure you want to delete the \"%s\" folder and all of its contents? (y/n)\n", downloadPath)
-	if ForceDelete || askForConfirmation() {
-		os.RemoveAll(downloadPath)
-		fmt.Printf("Folder %s was successfully deleted\n", downloadPath)
-	} else {
-		fmt.Printf("Folder \"%s\" was not deleted\n", downloadPath)
-	}
-
 	return nil
 }
 
-func askForConfirmation() bool {
-	var response string
-	_, err := fmt.Scanln(&response)
-	if err != nil {
-		fmt.Println(err)
-		os.Exit(1)
-	}
-	switch strings.ToLower(response) {
-	case "y", "yes":
-		return true
-	case "n", "no":
-		return false
-	default:
-		fmt.Println("I'm sorry but I didn't get what you meant, please type (y)es or (n)o and then press enter:")
-		return askForConfirmation()
-	}
-}
+// folders to delete
+
+// warning: deletes the metadata folder and all of its contents
+
+// warning: deletes the download folder and all of its contents
+
+func askForConfirmation() bool { _ = "STUB: not implemented"; return false }

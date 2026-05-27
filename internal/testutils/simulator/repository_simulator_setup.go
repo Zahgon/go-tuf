@@ -18,9 +18,6 @@
 package simulator
 
 import (
-	"log/slog"
-	"os"
-	"path/filepath"
 	"time"
 )
 
@@ -39,59 +36,16 @@ var (
 	DumpDir      string
 )
 
-func InitLocalEnv() error {
-	tmp := os.TempDir()
-
-	tmpDir, err := os.MkdirTemp(tmp, "0750")
-	if err != nil {
-		slog.Error("Failed to create temporary directory", "err", err)
-		os.Exit(1)
-	}
-
-	if err = os.Mkdir(filepath.Join(tmpDir, metadataPath), 0750); err != nil {
-		slog.Error("Repository simulator: failed to create dir", "err", err)
-	}
-
-	if err = os.Mkdir(filepath.Join(tmpDir, targetsPath), 0750); err != nil {
-		slog.Error("Repository simulator: failed to create dir", "err", err)
-	}
-
-	LocalDir = tmpDir
-
-	return nil
-}
+func InitLocalEnv() error { _ = "STUB: not implemented"; return nil }
 
 func InitMetadataDir() (*RepositorySimulator, string, string, error) {
-	if err := InitLocalEnv(); err != nil {
-		slog.Error("Failed to initialize environment", "err", err)
-		os.Exit(1)
-	}
-
-	metadataDir := filepath.Join(LocalDir, metadataPath)
-
-	sim := NewRepository()
-
-	f, err := os.Create(filepath.Join(metadataDir, "root.json"))
-	if err != nil {
-		slog.Error("Failed to create root", "err", err)
-		os.Exit(1)
-	}
-	defer f.Close()
-
-	if _, err = f.Write(sim.SignedRoots[0]); err != nil {
-		slog.Error("Repository simulator setup: failed to write signed roots", "err", err)
-	}
-
-	targetsDir := filepath.Join(LocalDir, targetsPath)
-	sim.LocalDir = LocalDir
-	return sim, metadataDir, targetsDir, err
+	_ = "STUB: not implemented"
+	return nil, "", "", nil
 }
 
 func GetRootBytes(localMetadataDir string) ([]byte, error) {
-	return os.ReadFile(filepath.Join(localMetadataDir, "root.json"))
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func RepositoryCleanup(tmpDir string) {
-	slog.Info("Cleaning temporary directory", "dir", tmpDir)
-	os.RemoveAll(tmpDir)
-}
+func RepositoryCleanup(tmpDir string) { _ = "STUB: not implemented"; return }

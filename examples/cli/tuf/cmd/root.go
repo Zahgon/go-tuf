@@ -18,8 +18,6 @@
 package cmd
 
 import (
-	"os"
-
 	"github.com/spf13/cobra"
 )
 
@@ -34,10 +32,4 @@ var rootCmd = &cobra.Command{
 	},
 }
 
-func Execute() {
-	rootCmd.PersistentFlags().BoolVarP(&Verbosity, "verbose", "v", false, "verbose output")
-
-	if err := rootCmd.Execute(); err != nil {
-		os.Exit(1)
-	}
-}
+func Execute() { _ = "STUB: not implemented"; return }

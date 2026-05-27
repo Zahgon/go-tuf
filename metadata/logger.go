@@ -30,16 +30,10 @@ type Logger interface {
 
 type DiscardLogger struct{}
 
-func (d DiscardLogger) Info(msg string, kv ...any) {
-}
+func (d DiscardLogger) Info(msg string, kv ...any) { _ = "STUB: not implemented"; return }
 
-func (d DiscardLogger) Error(err error, msg string, kv ...any) {
-}
+func (d DiscardLogger) Error(err error, msg string, kv ...any) { _ = "STUB: not implemented"; return }
 
-func SetLogger(logger Logger) {
-	log = logger
-}
+func SetLogger(logger Logger) { _ = "STUB: not implemented"; return }
 
-func GetLogger() Logger {
-	return log
-}
+func GetLogger() Logger { _ = "STUB: not implemented"; return *new(Logger) }

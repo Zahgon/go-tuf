@@ -18,10 +18,7 @@
 package config
 
 import (
-	"fmt"
 	"net/http"
-	"net/url"
-	"os"
 	"time"
 
 	"github.com/cenkalti/backoff/v5"
@@ -53,97 +50,58 @@ type UpdaterConfig struct {
 // New creates a new UpdaterConfig instance used by the Updater to
 // store configuration
 func New(remoteURL string, rootBytes []byte) (*UpdaterConfig, error) {
+	_ = "STUB: not implemented"
 	// Default URL for target files - <metadata-url>/targets
-	targetsURL, err := url.JoinPath(remoteURL, "targets")
-	if err != nil {
-		return nil, err
-	}
-
-	return &UpdaterConfig{
-		// TUF configuration
-		MaxRootRotations:   256,
-		MaxDelegations:     32,
-		RootMaxLength:      512000,  // bytes
-		TimestampMaxLength: 16384,   // bytes
-		SnapshotMaxLength:  2000000, // bytes
-		TargetsMaxLength:   5000000, // bytes
-		// Updater configuration
-		Fetcher:               fetcher.NewDefaultFetcher(), // use the default built-in download fetcher
-		LocalTrustedRoot:      rootBytes,                   // trusted root.json
-		RemoteMetadataURL:     remoteURL,                   // URL of where the TUF metadata is
-		RemoteTargetsURL:      targetsURL,                  // URL of where the target files should be downloaded from
-		DisableLocalCache:     false,                       // enable local caching of trusted metadata
-		PrefixTargetsWithHash: true,                        // use hash-prefixed target files with consistent snapshots
-		UnsafeLocalMode:       false,
-	}, nil
+	return nil, nil
 }
 
-func (cfg *UpdaterConfig) EnsurePathsExist() error {
-	if cfg.DisableLocalCache {
-		return nil
-	}
+// TUF configuration
 
-	for _, path := range []string{cfg.LocalMetadataDir, cfg.LocalTargetsDir} {
-		// Use 0700 for cache directories: only the owner can read, write, and
-		// access the directory. This prevents other users on shared systems from
-		// reading or writing to the TUF cache, which could be a security risk.
-		// If different permissions are needed, pre-create the directories with
-		// the desired permissions before calling this function.
-		if err := os.MkdirAll(path, 0700); err != nil {
-			return err
-		}
-	}
+// bytes
+// bytes
+// bytes
+// bytes
+// Updater configuration
+// use the default built-in download fetcher
+// trusted root.json
+// URL of where the TUF metadata is
+// URL of where the target files should be downloaded from
+// enable local caching of trusted metadata
+// use hash-prefixed target files with consistent snapshots
 
-	return nil
-}
+func (cfg *UpdaterConfig) EnsurePathsExist() error { _ = "STUB: not implemented"; return nil }
+
+// Use 0700 for cache directories: only the owner can read, write, and
+// access the directory. This prevents other users on shared systems from
+// reading or writing to the TUF cache, which could be a security risk.
+// If different permissions are needed, pre-create the directories with
+// the desired permissions before calling this function.
 
 func (cfg *UpdaterConfig) SetDefaultFetcherHTTPClient(client *http.Client) error {
+	_ = "STUB: not implemented"
 	// Check if the configured fetcher is the default fetcher
 	// since we are only configuring a http.Client value for the default fetcher
-	df, ok := cfg.Fetcher.(*fetcher.DefaultFetcher)
-	if !ok {
-		return fmt.Errorf("fetcher is not type fetcher.DefaultFetcher")
-	}
-	df.SetHTTPClient(client)
-	cfg.Fetcher = df
 	return nil
 }
 
 func (cfg *UpdaterConfig) SetDefaultFetcherTransport(rt http.RoundTripper) error {
+	_ = "STUB: not implemented"
 	// Check if the configured fetcher is the default fetcher
 	// since we are only configuring a Transport value for the default fetcher
-	df, ok := cfg.Fetcher.(*fetcher.DefaultFetcher)
-	if !ok {
-		return fmt.Errorf("fetcher is not type fetcher.DefaultFetcher")
-	}
-	if err := df.SetTransport(rt); err != nil {
-		return err
-	}
-	cfg.Fetcher = df
 	return nil
 }
 
 // SetDefaultFetcherRetry sets the constant retry interval and count for the default fetcher
 func (cfg *UpdaterConfig) SetDefaultFetcherRetry(retryInterval time.Duration, retryCount uint) error {
+	_ = "STUB: not implemented"
 	// Check if the configured fetcher is the default fetcher
 	// since we are only configuring the retry interval and count for the default fetcher
-	df, ok := cfg.Fetcher.(*fetcher.DefaultFetcher)
-	if !ok {
-		return fmt.Errorf("fetcher is not type fetcher.DefaultFetcher")
-	}
-	df.SetRetry(retryInterval, retryCount)
-	cfg.Fetcher = df
 	return nil
 }
 
 func (cfg *UpdaterConfig) SetRetryOptions(retryOptions ...backoff.RetryOption) error {
+	_ = "STUB: not implemented"
 	// Check if the configured fetcher is the default fetcher
 	// since we are only configuring retry options for the default fetcher
-	df, ok := cfg.Fetcher.(*fetcher.DefaultFetcher)
-	if !ok {
-		return fmt.Errorf("fetcher is not type fetcher.DefaultFetcher")
-	}
-	df.SetRetryOptions(retryOptions...)
-	cfg.Fetcher = df
 	return nil
 }

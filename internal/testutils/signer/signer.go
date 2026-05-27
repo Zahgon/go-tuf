@@ -18,18 +18,11 @@
 package main
 
 import (
-	"crypto"
-	"crypto/rsa"
-	"crypto/x509"
-	"encoding/json"
-	"encoding/pem"
-	"errors"
 	"flag"
 	"fmt"
 	"os"
 
 	"github.com/sigstore/sigstore/pkg/signature"
-	"github.com/sigstore/sigstore/pkg/signature/options"
 	"github.com/theupdateframework/go-tuf/v2/metadata"
 )
 
@@ -127,85 +120,13 @@ func main() {
 	}
 }
 
-func persist(p string, md any) error {
-	jsonBytes, err := json.MarshalIndent(md, "", " ")
-	if err != nil {
-		return err
-	}
-
-	err = os.WriteFile(p, jsonBytes, 0600)
-	return err
-}
+func persist(p string, md any) error { _ = "STUB: not implemented"; return nil }
 
 func loadSigner(k, s string) (signature.Signer, error) {
-	var pk any
-	var err error
-	var opts []signature.LoadOption
-	var rawKey []byte
-
-	switch s {
-	case metadata.KeySchemeRSASSA_PSS_SHA256:
-		if rawKey, err = getPemBytes(k); err != nil {
-			return nil, err
-		}
-		if pk, err = x509.ParsePKCS1PrivateKey(rawKey); err != nil {
-			return nil, err
-		}
-		var pssOpt = rsa.PSSOptions{Hash: crypto.SHA256}
-		opts = append(opts, options.WithRSAPSS(&pssOpt))
-	default:
-		return nil, fmt.Errorf("unsupported key scheme %s", s)
-	}
-
-	return signature.LoadSignerWithOpts(pk, opts...)
+	_ = "STUB: not implemented"
+	return *new(signature.Signer), nil
 }
 
-func getPemBytes(p string) ([]byte, error) {
-	var b []byte
-	var block *pem.Block
-	var err error
+func getPemBytes(p string) ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	if b, err = os.ReadFile(p); err != nil {
-		return nil, err
-	}
-
-	if block, _ = pem.Decode(b); len(block.Bytes) == 0 {
-		return nil, errors.New("empty PEM block")
-	}
-
-	return block.Bytes, nil
-}
-
-func getTUFMDRole(p string) (string, error) {
-	var m map[string]any
-
-	mdBytes, err := os.ReadFile(p)
-	if err != nil {
-		return "", fmt.Errorf("failed to read file %s: %w", p, err)
-	}
-
-	if err := json.Unmarshal(mdBytes, &m); err != nil {
-		return "", fmt.Errorf("failed to parse TUF metadata: %w", err)
-	}
-	signed, ok := m["signed"].(map[string]any)
-	if !ok {
-		return "", fmt.Errorf("metadata 'signed' field is missing or not an object")
-	}
-	signedType, ok := signed["_type"].(string)
-	if !ok {
-		return "", fmt.Errorf("no _type found in signed")
-	}
-
-	switch signedType {
-	case metadata.ROOT:
-		fallthrough
-	case metadata.TARGETS:
-		fallthrough
-	case metadata.SNAPSHOT:
-		fallthrough
-	case metadata.TIMESTAMP:
-		return signedType, nil
-	default:
-		return "", fmt.Errorf("unsupported role '%s'", signedType)
-	}
-}
+func getTUFMDRole(p string) (string, error) { _ = "STUB: not implemented"; return "", nil }

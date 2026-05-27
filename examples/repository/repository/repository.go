@@ -30,48 +30,59 @@ type Type struct {
 }
 
 // New creates an empty repository instance
-func New() *Type {
-	return &Type{
-		targets: map[string]*metadata.Metadata[metadata.TargetsType]{},
-	}
-}
+func New() *Type { _ = "STUB: not implemented"; return nil }
 
 // Root returns metadata of type Root
 func (r *Type) Root() *metadata.Metadata[metadata.RootType] {
-	return r.root
+	_ = "STUB: not implemented"
+
+	// SetRoot sets metadata of type Root
+	return nil
 }
 
-// SetRoot sets metadata of type Root
 func (r *Type) SetRoot(meta *metadata.Metadata[metadata.RootType]) {
-	r.root = meta
+	_ = "STUB: not implemented"
+
+	// Snapshot returns metadata of type Snapshot
+	return
 }
 
-// Snapshot returns metadata of type Snapshot
 func (r *Type) Snapshot() *metadata.Metadata[metadata.SnapshotType] {
-	return r.snapshot
+	_ = "STUB: not implemented"
+
+	// SetSnapshot sets metadata of type Snapshot
+	return nil
 }
 
-// SetSnapshot sets metadata of type Snapshot
 func (r *Type) SetSnapshot(meta *metadata.Metadata[metadata.SnapshotType]) {
-	r.snapshot = meta
+	_ = "STUB: not implemented"
+
+	// Timestamp returns metadata of type Timestamp
+	return
 }
 
-// Timestamp returns metadata of type Timestamp
 func (r *Type) Timestamp() *metadata.Metadata[metadata.TimestampType] {
-	return r.timestamp
+	_ = "STUB: not implemented"
+	return nil
+
+	// SetTimestamp sets metadata of type Timestamp
 }
 
-// SetTimestamp sets metadata of type Timestamp
 func (r *Type) SetTimestamp(meta *metadata.Metadata[metadata.TimestampType]) {
-	r.timestamp = meta
+	_ = "STUB: not implemented"
+	return
+
+	// Targets returns metadata of type Targets
 }
 
-// Targets returns metadata of type Targets
 func (r *Type) Targets(name string) *metadata.Metadata[metadata.TargetsType] {
-	return r.targets[name]
+	_ = "STUB: not implemented"
+	return nil
+
+	// SetTargets sets metadata of type Targets
 }
 
-// SetTargets sets metadata of type Targets
 func (r *Type) SetTargets(name string, meta *metadata.Metadata[metadata.TargetsType]) {
-	r.targets[name] = meta
+	_ = "STUB: not implemented"
+	return
 }

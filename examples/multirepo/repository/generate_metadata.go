@@ -169,30 +169,12 @@ func main() {
 }
 
 // helperExpireIn returns time offset by years (for the sake of the example)
-func helperExpireIn(years int) time.Time {
-	return time.Now().AddDate(years, 0, 0).UTC()
-}
+func helperExpireIn(years int) time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
 // helperGetPathForTarget returns local and target paths for target
-func helperGetPathForTarget(name string) (string, string) {
-	cwd, err := os.Getwd()
-	if err != nil {
-		panic(fmt.Sprintln("generate_metadata.go:", "getting cwd failed", err))
-	}
-	// _, dir := filepath.Split(cwd)
-	// return filepath.Join(dir, name), filepath.Join(cwd, name)
-	return name, filepath.Join(cwd, name)
-}
+func helperGetPathForTarget(name string) (string, string) { _ = "STUB: not implemented"; return "", "" }
 
-func copyHashPrefixed(src string, hash string) error {
-	data, err := os.ReadFile(src)
-	if err != nil {
-		return err
-	}
-	dirName, fileName := filepath.Split(src)
-	err = os.WriteFile(filepath.Join(dirName, fmt.Sprintf("%s.%s", hash, fileName)), data, 0644)
-	if err != nil {
-		return err
-	}
-	return nil
-}
+// _, dir := filepath.Split(cwd)
+// return filepath.Join(dir, name), filepath.Join(cwd, name)
+
+func copyHashPrefixed(src string, hash string) error { _ = "STUB: not implemented"; return nil }

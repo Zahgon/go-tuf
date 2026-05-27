@@ -48,11 +48,4 @@ All downloaded files are verified by signed metadata.`,
 	},
 }
 
-func Execute() {
-	rootCmd.PersistentFlags().BoolVarP(&Verbosity, "verbose", "v", false, "verbose output")
-	rootCmd.PersistentFlags().StringVarP(&RepositoryURL, "url", "u", "", "URL of the TUF repository")
-
-	if err := rootCmd.Execute(); err != nil {
-		os.Exit(1)
-	}
-}
+func Execute() { _ = "STUB: not implemented"; return }

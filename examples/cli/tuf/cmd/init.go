@@ -18,13 +18,7 @@
 package cmd
 
 import (
-	"fmt"
-	stdlog "log"
-	"os"
-
-	"github.com/go-logr/stdr"
 	"github.com/spf13/cobra"
-	"github.com/theupdateframework/go-tuf/v2/metadata"
 )
 
 var initCmd = &cobra.Command{
@@ -42,13 +36,7 @@ func init() {
 }
 
 func InitializeCmd() error {
+	_ = "STUB: not implemented"
 	// set logger and debug verbosity level
-	metadata.SetLogger(stdr.New(stdlog.New(os.Stdout, "ini_cmd", stdlog.LstdFlags)))
-	if Verbosity {
-		stdr.SetVerbosity(5)
-	}
-
-	fmt.Println("Initialization successful")
-
 	return nil
 }

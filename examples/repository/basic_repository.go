@@ -593,17 +593,10 @@ func main() {
 }
 
 // helperExpireIn returns time offset by days
-func helperExpireIn(days int) time.Time {
-	return time.Now().AddDate(0, 0, days).UTC()
-}
+func helperExpireIn(days int) time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
 // helperGetPathForTarget returns local and target paths for target
-func helperGetPathForTarget(name string) (string, string) {
-	cwd, err := os.Getwd()
-	if err != nil {
-		panic(fmt.Sprintln("basic_repository.go:", "getting cwd failed", err))
-	}
-	// _, dir := filepath.Split(cwd)
-	// return filepath.Join(dir, name), filepath.Join(cwd, name)
-	return name, filepath.Join(cwd, name)
-}
+func helperGetPathForTarget(name string) (string, string) { _ = "STUB: not implemented"; return "", "" }
+
+// _, dir := filepath.Split(cwd)
+// return filepath.Join(dir, name), filepath.Join(cwd, name)
